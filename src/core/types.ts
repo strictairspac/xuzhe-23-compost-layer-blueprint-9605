@@ -15,5 +15,11 @@ export type Parameters = Record<string, InputValue>
 
 export type Role = 'operator' | 'reviewer' | 'reader'
 export type Snapshot = { id: string; at: string; scenario: string; parameters: Parameters; inputs: string[]; result: Result }
-export type Handoff = { runId: string; at: string; note: string }
-export type State = { items: Item[]; runs: Snapshot[]; handoffs: Handoff[]; role: Role }
+export type Handoff = { runId: string; at: string; note: string; code: string }
+export type Voucher = { schema: 'TLQ/v1'; code: string; issuedAt: string; note: string; run: Snapshot }
+export type Receipt = { code: string; digest: string; receivedAt: string; voucher: Voucher }
+export type ScanSession = { code: string; digest: string; total: number; chunks: Record<number, string>; bad: number[]; updatedAt: string }
+export type Conflict = { code: string; digest: string; existing: string; at: string }
+export type ScanStatus = 'invalid' | 'bad' | 'partial' | 'complete' | 'duplicate' | 'conflict' | 'unsaved'
+export type ScanOutcome = { status: ScanStatus; message: string }
+export type State = { items: Item[]; runs: Snapshot[]; handoffs: Handoff[]; receipts: Receipt[]; scan: ScanSession[]; conflicts: Conflict[]; role: Role }
